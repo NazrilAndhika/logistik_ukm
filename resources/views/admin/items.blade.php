@@ -26,11 +26,11 @@
                 <table class="table table-hover align-middle mb-0">
                     <thead class="table-light">
                         <tr>
-                            <th class="px-4 py-3" width="5%">No</th>
-                            <th>Nama Barang</th>
-                            <th class="text-center" width="15%">Stok Tersedia</th>
-                            <th class="text-center" width="15%">Kondisi</th>
-                            <th class="text-center" width="20%">Aksi</th>
+                            <th class="px-4 " width="5%">No</th>
+                            <th class="">Nama Barang</th>
+                            <th class="px-4 text-center" width="15%">Stok Tersedia</th>
+                            <th class=" px-4 text-center" width="15%">Kondisi</th>
+                            <th class=" px-4 text-center" width="20%">Aksi</th>
                         </tr>
                     </thead>
                     <tbody>

@@ -7,7 +7,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
         body {
-            background-color: #f8f9fa; /* Latar belakang abu-abu terang */
+            background-color: #f8f9fa;
             height: 100vh;
             display: flex;
             align-items: center;
@@ -20,19 +20,6 @@
         .logo-container {
             text-align: center;
             margin-bottom: 25px;
-        }
-        .logo-icon {
-            background-color: #172a53; /* Biru gelap sesuai gambar */
-            color: white;
-            font-size: 28px;
-            width: 65px;
-            height: 65px;
-            border-radius: 18px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 15px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         }
         .login-card {
             border-radius: 12px;
@@ -75,6 +62,13 @@
             <h4 class="fw-bold mb-1" style="color: #172a53;">Masuk</h4>
             <p class="text-secondary mb-4" style="font-size: 0.9rem;">Masuk ke akun Anda</p>
 
+            @if (session('status'))
+                <div class="alert alert-success alert-dismissible fade show mb-4" role="alert" style="font-size: 0.85rem;">
+                    {{ session('status') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            @endif
+
             <form method="POST" action="{{ route('login') }}">
                 @csrf
 
@@ -87,7 +81,12 @@
                 </div>
 
                 <div class="mb-4">
-                    <label for="password" class="form-label">Password</label>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <label for="password" class="form-label mb-0">Password</label>
+                        @if (Route::has('password.request'))
+                            <a href="{{ route('password.request') }}" class="text-decoration-none" style="font-size: 0.85rem; color: #172a53; font-weight: 600;">Lupa Password?</a>
+                        @endif
+                    </div>
                     <input type="password" class="form-control @error('password') is-invalid @enderror" id="password" name="password" placeholder="Minimal 6 karakter" required>
                     @error('password')
                         <div class="invalid-feedback">{{ $message }}</div>
@@ -95,12 +94,6 @@
                 </div>
 
                 <button type="submit" class="btn btn-custom w-100 text-white fw-bold mb-4">Masuk</button>
-                @if (session('status'))
-                <div class="alert alert-success alert-dismissible fade show" role="alert" style="font-size: 0.85rem;">
-                    {{ session('status') }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                </div>
-            @endif
 
                 <div class="text-center" style="font-size: 0.9rem;">
                     <span class="text-secondary">Belum punya akun?</span> 

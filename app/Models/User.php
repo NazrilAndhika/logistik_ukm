@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Contracts\Auth\MustVerifyEmail; // INI DIBUKA KOMENTARNYA
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-class User extends Authenticatable
+// TAMBAHKAN 'implements MustVerifyEmail' DI BARIS INI
+class User extends Authenticatable implements MustVerifyEmail 
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
@@ -21,9 +22,9 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
-        'nim',            // Pastikan ini ada
-        'prodi',          // Tambahan baru
-        'kelas',          // Tambahan baru
+        'nim',            
+        'prodi',          
+        'kelas',          
         'jenis_kelamin',
         'no_hp',
         'role',

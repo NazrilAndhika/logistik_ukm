@@ -1,6 +1,9 @@
 <nav id="sidebar">
-    <div class="py-4 text-center border-bottom border-secondary border-opacity-25 mb-3">
-        <h5 class="fw-bold m-0 text-white"><i class="bi bi-box-seam me-2"></i>Admin Logistik</h5>
+    <div class="py-4 text-center border-bottom border-secondary border-opacity-25 mb-3 d-flex justify-content-center align-items-center">
+        
+        <img src="{{ asset('img/logo-ukm.png') }}" alt="Logo UKM" width="40" class="me-2 rounded-circle bg-white p-1">
+        
+        <h5 class="fw-bold m-0 text-white">Admin Logistik</h5>
     </div>
     
     <ul class="nav flex-column">

@@ -73,7 +73,7 @@
                 <table class="table table-hover align-middle mb-0">
                     <thead class="table-light">
                         <tr>
-                            <th class="px-4 py-3" width="5%">No</th>
+                            <th class="px-4" width="5%">No</th>
                             <th>Peminjam</th>
                             <th>Barang</th>
                             <th class="text-center">Jumlah</th>

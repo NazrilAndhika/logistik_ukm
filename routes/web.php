@@ -16,18 +16,19 @@ Route::get('/dashboard', [UserController::class, 'index'])
 ->name('dashboard');
 
 // Tambahkan rute POST untuk memproses peminjaman
-Route::post('/pinjam', [UserController::class,
- 'storePinjam'])->middleware(['auth', 'verified'])->name('pinjam.store');
+Route::post('/pinjam', [UserController::class, 'storePinjam'])
+->middleware(['auth', 'verified'])->name('pinjam.store');
 
 // Tambahkan di dalam routes/web.php
-Route::get('/status-peminjaman', [UserController::class, 'statusPeminjaman'])->middleware(['auth', 'verified'])->name('status.peminjaman');
+Route::get('/status-peminjaman', [UserController::class, 'statusPeminjaman'])
+->middleware(['auth', 'verified'])->name('status.peminjaman');
 
 // Route Riwayat Peminjaman
-Route::get('/riwayat-peminjaman', [UserController::class, 'riwayatPeminjaman'])->middleware(['auth', 'verified'])->name('riwayat.peminjaman');
+Route::get('/riwayat-peminjaman', [UserController::class, 'riwayatPeminjaman'])
+->middleware(['auth', 'verified'])->name('riwayat.peminjaman');
 
 // RUTE KHUSUS ADMIN (Dipasang pengaman 'role:admin')
-// RUTE KHUSUS ADMIN
-    Route::prefix('admin')->middleware(['auth', 'verified', 'role:admin'])->group(function () {
+Route::prefix('admin')->middleware(['auth', 'verified', 'role:admin'])->group(function () {
     Route::get('/dashboard', [AdminController::class, 'index'])->name('admin.dashboard');
 
     // Rute Halaman Validasi Pinjam (Semua Data)
@@ -50,9 +51,12 @@ Route::get('/riwayat-peminjaman', [UserController::class, 'riwayatPeminjaman'])-
     Route::put('/items/{id}', [ItemController::class, 'update'])->name('admin.items.update');
     Route::delete('/items/{id}', [ItemController::class, 'destroy'])->name('admin.items.destroy');
     
+    // Rute Manajemen Data Anggota (Sudah dimasukkan ke dalam pelindung Admin!)
+    Route::get('/anggota', [AnggotaController::class, 'index'])->name('admin.anggota');
+    Route::delete('/anggota/{id}', [AnggotaController::class, 'destroy'])->name('admin.anggota.destroy');
 });
 
-    Route::middleware('auth')->group(function () {
+Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
@@ -60,10 +64,6 @@ Route::get('/riwayat-peminjaman', [UserController::class, 'riwayatPeminjaman'])-
     // Route Profil User
     Route::get('/profil', [UserController::class, 'editProfile'])->middleware(['auth', 'verified'])->name('profil.edit');
     Route::put('/profil', [UserController::class, 'updateProfile'])->middleware(['auth', 'verified'])->name('profil.update');
-    });
-
-    // Rute Manajemen Data Anggota
-    Route::get('/anggota', [AnggotaController::class, 'index'])->name('admin.anggota');
-    Route::delete('/anggota/{id}', [AnggotaController::class, 'destroy'])->name('admin.anggota.destroy');
+});
 
 require __DIR__.'/auth.php';
