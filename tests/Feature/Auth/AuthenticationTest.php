@@ -20,6 +20,36 @@ test('users can authenticate using the login screen', function () {
     $response->assertRedirect(route('dashboard', absolute: false));
 });
 
+test('unverified admins can log in and access the admin dashboard', function () {
+    $admin = User::factory()->unverified()->create([
+        'role' => 'admin',
+    ]);
+
+    $response = $this->post('/login', [
+        'email' => $admin->email,
+        'password' => 'password',
+    ]);
+
+    $this->assertAuthenticatedAs($admin);
+    $response->assertRedirect(route('admin.dashboard', absolute: false));
+
+    $this->get(route('admin.dashboard'))->assertOk();
+});
+
+test('unverified regular users are still required to verify their email', function () {
+    $user = User::factory()->unverified()->create([
+        'role' => 'anggota',
+    ]);
+
+    $response = $this->post('/login', [
+        'email' => $user->email,
+        'password' => 'password',
+    ]);
+
+    $response->assertRedirect(route('dashboard', absolute: false));
+    $this->get(route('dashboard'))->assertRedirect(route('verification.notice'));
+});
+
 test('users can not authenticate with invalid password', function () {
     $user = User::factory()->create();
 

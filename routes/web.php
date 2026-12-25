@@ -28,7 +28,7 @@ Route::get('/riwayat-peminjaman', [UserController::class, 'riwayatPeminjaman'])
 ->middleware(['auth', 'verified'])->name('riwayat.peminjaman');
 
 // RUTE KHUSUS ADMIN (Dipasang pengaman 'role:admin')
-Route::prefix('admin')->middleware(['auth', 'verified', 'role:admin'])->group(function () {
+Route::prefix('admin')->middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/dashboard', [AdminController::class, 'index'])->name('admin.dashboard');
 
     // Rute Halaman Validasi Pinjam (Semua Data)
